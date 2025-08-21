@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace & Augustus | Premium Cape Town Shuttle Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #8b5a2b;
+            --primary-dark: #6d4722;
+            --primary-light: rgba(139, 90, 43, 0.1);
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --text: #333333;
+            --text-light: #7f8c8d;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --gray: #ecf0f1;
+            --dark-gray: #bdc3c7;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1a252f;
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 16px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 16px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 22px 0;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 90px;
+            width: auto;
+            transition: var(--transition);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            padding: 5px 0;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hero.jpg') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-top: 110px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* Booking System */
+        .booking-system {
+            background-color: var(--white);
+            padding: 60px 0;
+        }
+        
+        .booking-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .booking-tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .booking-tab.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .booking-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .booking-tab:hover {
+            color: var(--primary);
+        }
+        
+        .booking-form-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+            background-color: var(--light-bg);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.2);
+            background-color: var(--white);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-submit {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .booking-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .booking-option {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            transition: var(--transition);
+            border: 1px solid var(--gray);
+        }
+        
+        .booking-option:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+        
+        .booking-option h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .booking-option p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .booking-option-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .booking-option-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .booking-option-features li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .booking-option-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        /* WhatsApp Booking Notice */
+        .whatsapp-notice {
+            background-color: var(--primary-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .whatsapp-notice i {
+            color: #25D366;
+            margin-right: 10px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--light-bg);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .hours-highlight {
+            background: var(--primary-light);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin: 20px 0;
+        }
+        
+        .about-features {
+            margin: 30px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature i {
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        /* Fleet Section */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .fleet-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .fleet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .fleet-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .fleet-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .fleet-card:hover .fleet-img img {
+            transform: scale(1.05);
+        }
+        
+        .fleet-content {
+            padding: 25px;
+        }
+        
+        .fleet-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .fleet-content p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .fleet-details {
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .fleet-details p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .capacity-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Policy Section */
+        .policy-section {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        
+        .policy-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .policy-item {
+            margin-bottom: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .policy-item h3 {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .policy-item h3 i {
+            margin-right: 10px;
+        }
+        
+        .policy-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-col p {
+            color: #bdc3c7;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            transition: var(--transition);
+            display: inline-block;
+            padding: 5px 0;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 100px);
+                background-color: white;
+                padding: 30px;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            header {
+                padding: 16px 0;
+            }
+            
+            .logo {
+                height: 70px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .booking-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <a href="#home">
+                    <img src="images/LOGOGNA.png" alt="Grace & Augustus Logo" class="logo">
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                    <li><a href="#fleet">Our Fleet</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#policies">Policies</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Shuttle Services in Cape Town</h1>
+                <p>Reliable, comfortable transportation for individuals and groups throughout Cape Town</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-large">Book Now</a>
+                    <a href="#fleet" class="btn btn-outline btn-large">Our Fleet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking System -->
+    <section class="section booking-system" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Shuttle</h2>
+                <p>Get a quote and book your transportation in just a few clicks</p>
+            </div>
+            
+            <div class="booking-tabs">
+                <div class="booking-tab active">Airport Transfers</div>
+                <div class="booking-tab">Point-to-Point</div>
+                <div class="booking-tab">Hourly Charter</div>
+                <div class="booking-tab">Tours</div>
+            </div>
+            
+            <div class="booking-form-container">
+                <!-- WhatsApp Booking Notice -->
+                <div class="whatsapp-notice">
+                    <p><i class="fab fa-whatsapp"></i> <strong>No payment needed upfront—we'll confirm pricing after booking.</strong> Your booking will be submitted via WhatsApp for quick confirmation.</p>
+                </div>
+                
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Phone number with WhatsApp" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickup-location">Pickup Location</label>
+                        <input type="text" id="pickup-location" name="pickup-location" placeholder="Address, airport, or hotel" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dropoff-location">Dropoff Location</label>
+                        <input type="text" id="dropoff-location" name="dropoff-location" placeholder="Address, airport, or hotel" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickup-date">Pickup Date</label>
+                            <input type="date" id="pickup-date" name="pickup-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pickup-time">Pickup Time</label>
+                            <input type="time" id="pickup-time" name="pickup-time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="passengers">Passengers</label>
+                            <select id="passengers" name="passengers" required>
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5 Passengers</option>
+                                <option value="6">6 Passengers</option>
+                                <option value="7">7 Passengers</option>
+                                <option value="8">8 Passengers</option>
+                                <option value="9+">9+ Passengers</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicle-type">Vehicle Type</label>
+                            <select id="vehicle-type" name="vehicle-type">
+                                <option value="">Any Vehicle</option>
+                                <option value="sedan">Sedan (3 passengers)</option>
+                                <option value="suv">SUV (6 passengers)</option>
+                                <option value="shuttle">Shuttle (10 passengers)</option>
+                                <option value="minibus">Minibus (16+ passengers)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="special-requests">Special Requests</label>
+                        <textarea id="special-requests" name="special-requests" rows="3" placeholder="Child seats, extra luggage, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fab fa-whatsapp"></i> Submit via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="booking-options">
+                <div class="booking-option">
+                    <h3>Airport Transfers</h3>
+                    <p>Reliable transportation to and from Cape Town International Airport</p>
+                    <div class="booking-option-price">From R450</div>
+                    <ul class="booking-option-features">
+                        <li><i class="fas fa-check"></i> Flight tracking</li>
+                        <li><i class="fas fa-check"></i> 60 minutes waiting time</li>
+                        <li><i class="fas fa-check"></i> Meet & greet service</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="booking-option">
+                    <h3>City Transfers</h3>
+                    <p>Point-to-point transportation anywhere in Cape Town</p>
+                    <div class="booking-option-price">From R350</div>
+                    <ul class="booking-option-features">
+                        <li><i class="fas fa-check"></i> Door-to-door service</li>
+                        <li><i class="fas fa-check"></i> Fixed prices</li>
+                        <li><i class="fas fa-check"></i> 24/7 availability</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="booking-option">
+                    <h3>Hourly Charter</h3>
+                    <p>Flexible transportation for tours, events, and business</p>
+                    <div class="booking-option-price">From R600/hour</div>
+                    <ul class="booking-option-features">
+                        <li><i class="fas fa-check"></i> Minimum 2 hours</li>
+                        <li><i class="fas fa-check"></i> Multiple stops</li>
+                        <li><i class="fas fa-check"></i> Professional driver</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container about-container">
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>Grace and Augustus Shuttle Services was founded out of a passion for providing safe, reliable, and customer-centered transport solutions. We saw a gap in the market for shuttle services that truly prioritize punctuality, professionalism, and comfort—especially for people who rely on dependable transportation for work, travel, or daily life.</p>
+                
+                <div class="hours-highlight">
+                    <h4><i class="fas fa-clock"></i> Operating Hours</h4>
+                    <p>6:00 AM to 8:00 PM daily</p>
+                </div>
+                
+                <p>Based in Acacia Park, Cape Town, we've been serving the community for 6-12 months with growing success. Our team consists of 2-3 dedicated helpers, ensuring we can provide consistent, high-quality service to all our clients.</p>
+                
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Professional & Licensed Drivers</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-car"></i>
+                        <span>Flexible Fleet (3-16+ passengers)</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-language"></i>
+                        <span>Multilingual Staff (English, Xhosa, Zulu, Sotho)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-img">
+                <img src="images/about-team.jpg" alt="Grace & Augustus Team">
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section class="section" id="fleet">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Versatile Fleet</h2>
+                <p>Vehicles for every group size and occasion</p>
+            </div>
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <div class="fleet-img">
+                        <img src="images/fleet-shuttle.jpg" alt="Grace & Augustus Shuttle">
+                    </div>
+                    <div class="fleet-content">
+                        <h3>Premium Shuttle</h3>
+                        <p>Our spacious and comfortable shuttle provides luxury transportation for groups of all sizes.</p>
+                        <div class="fleet-details">
+                            <p><i class="fas fa-users"></i> <strong>Capacity Options:</strong> 
+                                <span class="capacity-badge">3 Seater</span>
+                                <span class="capacity-badge">6 Seater</span>
+                                <span class="capacity-badge">8 Seater</span>
+                                <span class="capacity-badge">10 Seater</span>
+                                <span class="capacity-badge">16+ Seater</span>
+                            </p>
+                            <p><i class="fas fa-car"></i> <strong>Fleet ID:</strong> GAL 92524</p>
+                            <p><i class="fas fa-id-card"></i> <strong>Registration:</strong> CF 271-705</p>
+                        </div>
+                        <a href="#booking" class="btn" style="width: 100%; text-align: center; margin-top: 15px;">Book This Vehicle</a>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-img">
+                        <img src="images/fleet-executive.jpg" alt="Grace & Augustus Vehicle">
+                    </div>
+                    <div class="fleet-content">
+                        <h3>Executive Transport</h3>
+                        <p>Luxury vehicles with premium amenities for business or leisure travel.</p>
+                        <div class="fleet-details">
+                            <p><i class="fas fa-users"></i> <strong>Capacity Options:</strong> 
+                                <span class="capacity-badge">3 Seater</span>
+                                <span class="capacity-badge">4 Seater</span>
+                            </p>
+                            <p><i class="fas fa-car"></i> <strong>Fleet ID:</strong> GAL 92525</p>
+                            <p><i class="fas fa-id-card"></i> <strong>Registration:</strong> CF 271-706</p>
+                        </div>
+                        <a href="#booking" class="btn" style="width: 100%; text-align: center; margin-top: 15px;">Book This Vehicle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Section -->
+    <section class="policy-section" id="policies">
+        <div class="container policy-container">
+            <div class="section-title">
+                <h2>Our Policies</h2>
+                <p>Clear guidelines for a smooth experience</p>
+            </div>
+            
+            <div class="policy-item">
+                <h3><i class="fas fa-calendar-alt"></i> Booking Notice</h3>
+                <p>We require 2-3 days notice for bookings to ensure we can provide the best service possible.</p>
+            </div>
+            
+            <div class="policy-item">
+                <h3><i class="fas fa-times-circle"></i> Cancellation Policy</h3>
+                <p><strong>24+ hours notice:</strong> Full refund<br>
+                <strong>12-24 hours notice:</strong> 50% cancellation fee<br>
+                <strong>Less than 12 hours:</strong> No refund<br>
+                <strong>Group/airport transfers:</strong> 48-hour notice required for full refund</p>
+            </div>
+            
+            <div class="policy-item">
+                <h3><i class="fas fa-exchange-alt"></i> Rescheduling</h3>
+                <p>One free reschedule if notified at least 12 hours in advance. Rescheduling within less than 12 hours may be treated as a cancellation.</p>
+            </div>
+            
+            <div class="policy-item">
+                <h3><i class="fas fa-credit-card"></i> Payment Methods</h3>
+                <p>We accept bank transfers and card payments for your convenience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch through your preferred method</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Our Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 50 Acorn Street, Acacia Park, Philliphi Street, Cape Town, 7785</p>
+                    <p><i class="fas fa-phone"></i> 079 111 0596 / 078 484 4691</p>
+                    <p><i class="fas fa-envelope"></i> q.zondeka@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Operating Hours: 6:00 AM - 8:00 PM daily</p>
+                    
+                    <h3 style="margin-top: 30px;">Preferred Contact Methods</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> Email</a></li>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Phone Call</a></li>
+                        <li><a href="#"><i class="fas fa-sms"></i> SMS</a></li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 30px;">Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 14px;">Follow us: @graceandaugustus</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="airport-transfer">Airport Transfer</option>
+                                <option value="wine-tour">Wine Tour</option>
+                                <option value="private-shuttle">Private Shuttle</option>
+                                <option value="group-transport">Group Transport</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Grace & Augustus</h3>
+                    <p>Premium shuttle services in Cape Town, providing reliable and comfortable transportation for individuals and groups.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#fleet">Our Fleet</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#policies">Policies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#booking">Airport Transfers</a></li>
+                        <li><a href="#booking">City Transfers</a></li>
+                        <li><a href="#booking">Hourly Charter</a></li>
+                        <li><a href="#booking">Tours</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 50 Acorn St, Cape Town</p>
+                    <p><i class="fas fa-phone"></i> 079 111 0596</p>
+                    <p><i class="fas fa-envelope"></i> q.zondeka@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> 6:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grace & Augustus. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                if(this.getAttribute('href') === '#') return;
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if(mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '☰';
+                    }
+                }
+            });
+        });
+        
+        // Booking form submission via WhatsApp
+        const bookingForm = document.getElementById('bookingForm');
+        if(bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const pickup = document.getElementById('pickup-location').value;
+                const dropoff = document.getElementById('dropoff-location').value;
+                const date = document.getElementById('pickup-date').value;
+                const time = document.getElementById('pickup-time').value;
+                const passengers = document.getElementById('passengers').value;
+                const vehicleType = document.getElementById('vehicle-type').value;
+                const specialRequests = document.getElementById('special-requests').value;
+                
+                // Format date for display
+                const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // Create WhatsApp message
+                const whatsappNumber = '27670177765'; // CHANGE THIS NUMBER TO YOUR ACTUAL WHATSAPP NUMBER
+                let message = `New Booking Request from Grace & Augustus Website:\n\n`;
+                message += `*Name:* ${name}\n`;
+                message += `*Phone:* ${phone}\n`;
+                message += `*Pickup Location:* ${pickup}\n`;
+                message += `*Dropoff Location:* ${dropoff}\n`;
+                message += `*Date:* ${formattedDate}\n`;
+                message += `*Time:* ${time}\n`;
+                message += `*Passengers:* ${passengers}\n`;
+                message += `*Vehicle Type:* ${vehicleType || 'Any'}\n`;
+                if (specialRequests) {
+                    message += `*Special Requests:* ${specialRequests}\n`;
+                }
+                
+                // Encode message for URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Open WhatsApp with pre-filled message
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+                
+                // Reset form
+                this.reset();
+            });
+        }
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will contact you soon.');
+                this.reset();
+            });
+        }
+        
+        // Set minimum date for booking (today)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pickup-date').min = today;
+        
+        // Booking tabs functionality
+        const bookingTabs = document.querySelectorAll('.booking-tab');
+        bookingTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                bookingTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
